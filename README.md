@@ -41,7 +41,7 @@ For a minimal integration, include the required public header and compile its ma
 
 The public surface contains 37 headers and 37 callable API entries under `include/`. All 37 APIs have direct enabled checks in the deterministic audit test, in addition to 26 focused C unit programs and a C++ public-header smoke test. The host matrix, sanitizer evidence and hardware limits are recorded in `docs/TESTING.md`.
 
-The pre-migration source revision passed all 37 APIs on ESP32-S3. That hardware run and its cycle/footprint data are historical; the namespace-migrated revision is `HW NOT VERIFIED`. See `docs/PERFORMANCE.md`. Xorshift is not cryptographically secure.
+Historical ESP32-S3 validation called all 37 APIs successfully. The current source revision is **HW NOT VERIFIED**; historical cycle and footprint data are identified in `docs/PERFORMANCE.md`. Xorshift is not cryptographically secure.
 
 ## License
 

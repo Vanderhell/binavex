@@ -1,8 +1,8 @@
 ﻿# Performance and memory
 
-## Historical pre-migration ESP32-S3 measurements (2026-11-11)
+## Historical ESP32-S3 measurements (2026-11-11)
 
-Historical pre-migration validation ran on an ESP32-S3, revision 0.2, 40 MHz crystal, with the CPU confirmed at 240 MHz. ESP-IDF 5.5.1 and Xtensa GCC 14.2.0 built the production sources as C99 with `-O3`. The uploaded test app was 211,904 bytes (`0x33BC0`); esptool verified the image hash at app0 offset `0x10000`. Firmware printed `BINAVEX_ALL37_PASS|passed=37/37|first_failed_api=0` and completed all 37 direct API checks. No watchdog warning appeared in this final run.
+An ESP32-S3 revision 0.2 run used a confirmed 240 MHz CPU, ESP-IDF 5.5.1, Xtensa GCC 14.2.0, C99 production sources, and `-O3`. All 37 API checks passed. The uploaded validation application measured 211,904 bytes (`0x33BC0`); this is whole-application size, not isolated Binavex size.
 
 Each API was measured twice, on one representative input and one boundary input. For each case the firmware took 21 samples of 1,000 calls. It subtracted a paired no-op function-pointer batch, then reported median and observed minimum/maximum cycles per call. The no-op batch median was 34,002 cycles per 1,000 calls. A volatile function pointer and result sink prevent call elimination. The measured timing includes call and harness costs not canceled by the no-op pair; it is an estimate for this exact build and board, not a portable WCET guarantee. `min..max` below combines the observed ranges from both input classes.
 
@@ -58,7 +58,7 @@ The physical flash is 16 MB, while this ESP-IDF image header still reports 4 MB 
 
 These measurements are from the pre-namespace source revision. Namespace changes were applied afterward without changing production algorithms; the new source and firmware have not been measured on hardware. These figures remain historical and are not current-revision verification.
 
-Historical measurements were made on an ESP32-S3, revision 0.2, USB Serial/JTAG, 240 MHz CPU, 40 MHz crystal, before the namespace migration. Firmware used ESP-IDF 5.5.1, Xtensa GCC 14.2.0, production source compiled as C99, and `-O2`. Each API timing is a paired actual/no-op batch difference, median across 21 samples of 1,000 calls each. A volatile function-pointer table and volatile result sink prevent the compiler from removing calls. The median no-op batch was 15,002 cycles for 1,000 calls. Values below are cycles/call; ranges are observed min..max across the 21 paired samples.
+The recorded benchmark used ESP32-S3 revision 0.2 at 240 MHz, ESP-IDF 5.5.1, Xtensa GCC 14.2.0, C99 production sources, and `-O2`. Each API timing is a paired actual/no-op batch difference, median across 21 samples of 1,000 calls each. A volatile function-pointer table and volatile result sink prevent the compiler from removing calls. The median no-op batch was 15,002 cycles for 1,000 calls. Values below are cycles/call; ranges are observed min..max across the 21 paired samples.
 
 | API | Representative input | Median cycles | Min..max |
 |---|---|---:|---:|
@@ -149,3 +149,5 @@ The ESP-IDF linker map attributed 2,749 bytes of `.flash.text` to the 37 Binavex
 | `binavex_xorshift32.c` | 23 | 0 |
 
 The complete validation app binary was 202,912 bytes and includes ESP-IDF runtime, startup, test code and benchmark harness; it is not the Binavex footprint. The main task had a 3,584-byte stack; one post-run high-water reading showed 1,980 bytes minimum free and 1,604 bytes observed use. This is not a maximum stack bound. Per-function flash figures are per translation unit in this validation link and are not guarantees for other link settings.
+
+These are historical build measurements. The current source revision is **HW NOT VERIFIED** and has not been measured on the board. No current-source performance or footprint claim is made.
