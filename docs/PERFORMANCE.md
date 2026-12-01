@@ -56,7 +56,7 @@ The physical flash is 16 MB, while this ESP-IDF image header still reports 4 MB 
 
 ## Historical ESP32-S3 measurements
 
-These measurements are from the pre-namespace source revision. Namespace changes were applied afterward without changing production algorithms; the new source and firmware have not been measured on hardware. These figures remain historical and are not current-revision verification.
+These measurements are from an earlier source revision. The current source and firmware have not been measured on hardware. These figures remain historical and are not current-revision verification.
 
 The recorded benchmark used ESP32-S3 revision 0.2 at 240 MHz, ESP-IDF 5.5.1, Xtensa GCC 14.2.0, C99 production sources, and `-O2`. Each API timing is a paired actual/no-op batch difference, median across 21 samples of 1,000 calls each. A volatile function-pointer table and volatile result sink prevent the compiler from removing calls. The median no-op batch was 15,002 cycles for 1,000 calls. Values below are cycles/call; ranges are observed min..max across the 21 paired samples.
 
