@@ -1,4 +1,4 @@
-﻿# Binavex family guide
+# Binavex family guide
 
 ## What this family solves
 
@@ -79,7 +79,6 @@ flowchart LR
 
 ## Complexity and footprint
 
-The product is split into independent translation units. `docs/PERFORMANCE.md` records historical ESP32-S3 measurements, including per-translation-unit flash attribution. The current source revision is **HW NOT VERIFIED**. Other compilers, link settings, and MCUs can produce different costs; those configurations have not been measured here.
 
 ## Validation boundary
 
