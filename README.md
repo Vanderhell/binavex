@@ -28,6 +28,11 @@ For a minimal integration, include the required public header and compile its ma
 
 ## Documentation
 
+- [API reference](docs/API_REFERENCE.md)
+- [Functional guide](docs/FAMILY_GUIDE.md)
+- [Testing and hardware validation](docs/TESTING.md)
+- [Performance and memory measurements](docs/PERFORMANCE.md)
+
 ## Public API and validation
 
 The public surface contains 37 headers and 37 callable API entries under `include/`. All 37 APIs have direct enabled checks in the deterministic audit test, in addition to 26 focused C unit programs and a C++ public-header smoke test. The host matrix, sanitizer evidence and hardware limits are recorded in `docs/TESTING.md`.
